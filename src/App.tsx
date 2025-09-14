@@ -12,6 +12,8 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import LandingPage from "./pages/LandingPage";
+import ResetPassword from "./pages/ResetPassword";
+import ConfirmResetPassword from "./pages/ConfirmResetPassword";
 
 //Others
 import store from "./redux/store";
@@ -45,6 +47,14 @@ const App = () => {
             {
               path: "/register",
               element: <Register />,
+            },
+            {
+              path: "/reset-password",
+              element: <ResetPassword />,
+            },
+            {
+              path: "/confirm-reset-password",
+              element: <ConfirmResetPassword />,
             },
             {
               path: "/",

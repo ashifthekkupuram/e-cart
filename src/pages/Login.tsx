@@ -55,7 +55,7 @@ const Login = () => {
             )}
           </div>
           <div className="mt-6 flex items-center justify-end">
-            <button type="button" className="text-sm cursor-pointer">
+            <button onClick={() => navigate("/reset-password")} type="button" className="text-sm cursor-pointer">
               {" "}
               Forgot your password?{" "}
             </button>
