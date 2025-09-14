@@ -1,4 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Provider } from "react-redux";
+import { Toaster } from "react-hot-toast";
 
 // Components
 import AuthWrapper from "./components/AuthWrapper";
@@ -9,6 +11,10 @@ import AuthRedirect from "./components/AuthRedirect";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import LandingPage from "./pages/LandingPage";
+
+//Others
+import store from "./redux/store";
 
 const App = () => {
   const router = createBrowserRouter([
@@ -22,7 +28,7 @@ const App = () => {
           children: [
             // Auth Required
             {
-              path: "/",
+              path: "/home",
               element: <Home />,
             },
           ],
@@ -40,13 +46,22 @@ const App = () => {
               path: "/register",
               element: <Register />,
             },
+            {
+              path: "/",
+              element: <LandingPage />,
+            },
           ],
         },
       ],
     },
   ]);
 
-  return <RouterProvider router={router} />;
+  return (
+    <Provider store={store}>
+      <RouterProvider router={router} />
+      <Toaster position="top-right" />
+    </Provider>
+  );
 };
 
 export default App;
