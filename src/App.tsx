@@ -6,6 +6,7 @@ import { Toaster } from "react-hot-toast";
 import AuthWrapper from "./components/AuthWrapper";
 import AuthRequired from "./components/AuthRequired";
 import AuthRedirect from "./components/AuthRedirect";
+import NavbarContainer from "./components/NavbarContainer";
 
 //Pages
 import Home from "./pages/Home";
@@ -14,6 +15,7 @@ import Register from "./pages/Register";
 import LandingPage from "./pages/LandingPage";
 import ResetPassword from "./pages/ResetPassword";
 import ConfirmResetPassword from "./pages/ConfirmResetPassword";
+import Profile from "./pages/Profile";
 
 //Others
 import store from "./redux/store";
@@ -26,12 +28,28 @@ const App = () => {
       children: [
         {
           path: "/",
+          element: <NavbarContainer />,
+          children: [
+            {
+              path: "/home",
+              element: <Home />,
+            },
+          ],
+        },
+        {
+          path: "/",
           element: <AuthRequired />,
           children: [
             // Auth Required
             {
-              path: "/home",
-              element: <Home />,
+              path: "/",
+              element: <NavbarContainer />,
+              children: [
+                {
+                  path: "/profile",
+                  element: <Profile />,
+                },
+              ],
             },
           ],
         },
