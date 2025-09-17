@@ -16,6 +16,7 @@ import LandingPage from "./pages/LandingPage";
 import ResetPassword from "./pages/ResetPassword";
 import ConfirmResetPassword from "./pages/ConfirmResetPassword";
 import Profile from "./pages/Profile";
+import AddAddress from "./pages/AddAddress";
 
 //Others
 import store from "./redux/store";
@@ -48,6 +49,10 @@ const App = () => {
                 {
                   path: "/profile",
                   element: <Profile />,
+                },
+                {
+                  path: "/add-address",
+                  element: <AddAddress />,
                 },
               ],
             },

@@ -1,21 +1,13 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { type Timestamp } from "firebase/firestore";
+import type { User } from "../../types/user.type";
 
-type UserType = {
-  uid: string;
-  email: string;
-  username: string;
-  fullName: string;
-  admin: boolean;
-  createdAt: Timestamp | null;
-};
-
-const initialState: UserType = {
+const initialState: User = {
   uid: "",
   email: "",
   username: "",
   fullName: "",
+  addresses: [],
   admin: false,
   createdAt: null,
 };
@@ -24,11 +16,12 @@ const userSlice = createSlice({
   name: "user",
   initialState: initialState,
   reducers: {
-    setAuth: (state, action) => {
+    setAuth: (state, action: PayloadAction<User>) => {
       state.uid = action.payload.uid;
       state.email = action.payload.email;
       state.username = action.payload.username;
       state.fullName = action.payload.fullName;
+      state.addresses = action.payload.addresses;
       state.admin = action.payload.admin;
       state.createdAt = action.payload.createdAt;
     },
@@ -38,6 +31,7 @@ const userSlice = createSlice({
       state.email = "";
       state.username = "";
       state.fullName = "";
+      state.addresses = [];
       state.admin = false;
       state.createdAt = null;
     },

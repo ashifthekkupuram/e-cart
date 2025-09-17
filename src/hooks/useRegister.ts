@@ -9,7 +9,6 @@ import {
   where,
   getDocs,
 } from "firebase/firestore";
-import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
 import { auth, db } from "../firebase/config";
@@ -17,8 +16,6 @@ import { auth, db } from "../firebase/config";
 const useRegister = () => {
   const [loading, setLoading] = useState<boolean>();
   const [error, setError] = useState<string | null>();
-
-  const navigate = useNavigate();
 
   const register = async (
     email: string,
@@ -43,7 +40,6 @@ const useRegister = () => {
         password
       );
       const userRef = doc(db, "users", response.user.uid);
-      const orderRef = doc(db, "orders", response.user.uid);
       const cartRef = doc(db, "carts", response.user.uid);
 
       const user = setDoc(userRef, {
@@ -51,19 +47,16 @@ const useRegister = () => {
         email: response.user.email,
         fullName: fullName,
         username: username,
+        addresses: [],
         admin: false,
         createdAt: serverTimestamp(),
-      });
-
-      const order = setDoc(orderRef, {
-        orders: [],
       });
 
       const cart = setDoc(cartRef, {
         cart: [],
       });
 
-      await Promise.all([user, order, cart]);
+      await Promise.all([user, cart]);
 
       toast.success("Logged in");
     } catch (error) {

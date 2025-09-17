@@ -32,10 +32,11 @@ const AuthWrapper = () => {
       dispatch(
         setAuth({
           uid: currentUser.uid,
-          email: currentUser.email,
+          email: currentUser.email || "",
           username: user.username,
           fullName: user.fullName,
           admin: user.admin,
+          addresses: user.addresses,
           createdAt: user.createdAt,
         })
       );
