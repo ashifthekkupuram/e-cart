@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { signOut } from "firebase/auth";
-import toast from "react-hot-toast";
 
 // Icons
 import { LuShoppingCart } from "react-icons/lu";
@@ -15,8 +13,7 @@ import { LuLogOut } from "react-icons/lu";
 
 import NavLink from "./NavLink";
 import type { RootState } from "../redux/store";
-import { auth } from "../firebase/config";
-import { logout } from "../redux/slices/userSlice";
+import useLogout from "../hooks/useLogout";
 
 const Navbar = () => {
   const [nav, setNav] = useState<boolean>(false);
@@ -25,14 +22,11 @@ const Navbar = () => {
   const cart = useSelector((state: RootState) => state.cart.cart);
 
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+
+  const { logout, loading: logoutLoading } = useLogout();
 
   const onLogout = async () => {
-    try {
-      await signOut(auth);
-      dispatch(logout());
-      toast.success("Logged out");
-    } catch (error) {}
+    logout();
   };
 
   return (
@@ -90,7 +84,7 @@ const Navbar = () => {
                 </button>
               )}
               {uid && (
-                <button onClick={onLogout} className="hover:text-gray-200">
+                <button disabled={logoutLoading} onClick={onLogout} className="hover:text-gray-200">
                   <LuLogOut className="text-2xl" />
                 </button>
               )}
@@ -153,6 +147,7 @@ const Navbar = () => {
             {uid ? (
               <button
                 onClick={onLogout}
+                disabled={logoutLoading}
                 className="py-2 px-4 rounded bg-blue-500 hover:bg-blue-600"
               >
                 Logout

@@ -44,6 +44,7 @@ const ConfirmResetPassword = () => {
               id="password"
               type="password"
               name="password"
+              autoComplete="off"
               className="py-2 px-3 border border-gray-300 focus:border-red-300 focus:outline-none focus:ring focus:ring-red-200 focus:ring-opacity-50 rounded-md shadow-sm disabled:bg-gray-100 mt-1 block w-full"
             />
           </div>
@@ -57,6 +58,7 @@ const ConfirmResetPassword = () => {
               id="confirmPassword"
               type="password"
               name="confirmPassword"
+              autoComplete="off"
               className="py-2 px-3 border border-gray-300 focus:border-red-300 focus:outline-none focus:ring focus:ring-red-200 focus:ring-opacity-50 rounded-md shadow-sm disabled:bg-gray-100 mt-1 block w-full"
             />
             {passwordsNotMatching && (

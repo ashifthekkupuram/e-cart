@@ -8,19 +8,24 @@ import { LuUser } from "react-icons/lu";
 import { LuLogOut } from "react-icons/lu";
 import { LuMegaphone } from "react-icons/lu";
 import { LuFile } from "react-icons/lu";
+import { LuLock } from "react-icons/lu";
 
 import type { RootState } from "../redux/store";
 import AddressesModal from "../components/AddressesModal";
-import { openAddressesModal, openUpdateProfileModal } from "../redux/slices/modalsSlice";
+import { openAddressesModal, openChangePasswordModal, openUpdateProfileModal } from "../redux/slices/modalsSlice";
 import { setAuth } from "../redux/slices/userSlice";
 import { db } from "../firebase/config";
 import UpdateProfileModal from "../components/UpdateProfileModal";
+import useLogout from "../hooks/useLogout";
+import ChangePasswordModal from "../components/ChangePasswordModal";
 
 const Profile = () => {
   const user = useSelector((state: RootState) => state.user);
   const modals = useSelector((state: RootState) => state.modals);
 
   const dispatch = useDispatch();
+
+  const { logout, loading: logoutLoading } = useLogout()
 
   useEffect(() => {
     const unsubscribe = onSnapshot(
@@ -111,10 +116,21 @@ const Profile = () => {
               </button>
             </div>
           </div>
+          <div className="col-span-1 p-3 mt-3">
+            <div className="flex flex-col items-center justify-center">
+              <button
+                onClick={() => dispatch(openChangePasswordModal())}
+                className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black"
+              >
+                <LuLock className="text-5xl" />
+                <span className="text-lg font-medium">Change Password</span>
+              </button>
+            </div>
+          </div>
 
-          <div className="col-span-3 bg-red-50 p-3">
-            <div className="flex  flex-col items-center ">
-              <button className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
+          <div className="col-span-2 bg-red-50 p-3 pt-6">
+            <div className="flex  flex-col items-center justify-center">
+              <button disabled={logoutLoading} onClick={() => logout()} className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
                 <LuLogOut className="text-5xl" />
                 <span className="text-lg font-medium">Logout</span>
               </button>
@@ -135,6 +151,7 @@ const Profile = () => {
       </div>
       {modals.addressesModal && <AddressesModal />}
       {modals.updateProfileModal && <UpdateProfileModal />}
+      {modals.changePasswordModal && <ChangePasswordModal />}
     </>
   );
 };
