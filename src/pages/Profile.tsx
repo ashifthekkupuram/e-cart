@@ -11,9 +11,10 @@ import { LuFile } from "react-icons/lu";
 
 import type { RootState } from "../redux/store";
 import AddressesModal from "../components/AddressesModal";
-import { openAddressesModal } from "../redux/slices/modalsSlice";
+import { openAddressesModal, openUpdateProfileModal } from "../redux/slices/modalsSlice";
 import { setAuth } from "../redux/slices/userSlice";
 import { db } from "../firebase/config";
+import UpdateProfileModal from "../components/UpdateProfileModal";
 
 const Profile = () => {
   const user = useSelector((state: RootState) => state.user);
@@ -85,7 +86,7 @@ const Profile = () => {
         <div className="grid rounded-2xl divide-y divide-dashed hover:divide-solid  justify-evenly bg-gray-50 dark:bg-gray-300 m-3 mt-10 grid-cols-3">
           <div className="col-span-1 p-3 mt-3">
             <div className="flex flex-col items-center justify-center">
-              <button className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
+              <button onClick={() => dispatch(openUpdateProfileModal())} className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
                 <LuUser className="text-5xl" />
                 <span className="text-lg font-medium">Profile</span>
               </button>
@@ -133,6 +134,7 @@ const Profile = () => {
         )}
       </div>
       {modals.addressesModal && <AddressesModal />}
+      {modals.updateProfileModal && <UpdateProfileModal />}
     </>
   );
 };

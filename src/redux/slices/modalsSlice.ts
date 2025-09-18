@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   addressesModal: false,
+  updateProfileModal: false,
 };
 
 const modalsSlice = createSlice({
@@ -14,9 +15,20 @@ const modalsSlice = createSlice({
     closeAddressesModal: (state) => {
       state.addressesModal = false;
     },
+    openUpdateProfileModal: (state) => {
+      state.updateProfileModal = true;
+    },
+    closeUpdateProfileModal: (state) => {
+      state.updateProfileModal = false;
+    },
   },
 });
 
-export const { openAddressesModal, closeAddressesModal } = modalsSlice.actions;
+export const {
+  openAddressesModal,
+  closeAddressesModal,
+  openUpdateProfileModal,
+  closeUpdateProfileModal,
+} = modalsSlice.actions;
 
 export default modalsSlice.reducer;
