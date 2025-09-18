@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { LuFilter } from "react-icons/lu";
+import { ImSpinner2 } from "react-icons/im";
+
 import Product from "../components/Product";
+import useGetProducts from "../hooks/useGetProducts";
 
 const Home = () => {
   const [search, setSearch] = useState<string>("");
+
+  const { get_products, products, loading, error } = useGetProducts();
+
+  useEffect(() => {
+    get_products();
+  }, []);
 
   return (
     <div className="flex flex-col w-full py-2 px-2 md:px-12">
@@ -22,16 +31,30 @@ const Home = () => {
           <LuFilter className="text-4xl text-gray-300 hover:text-red-300" />
         </button>
       </div>
-      <div className="grid grid-cols-1 gap-8 mt-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
-        <Product name="Printed T-shirt" price="12.55" img="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=634&q=80" />
-        <Product name="Slub jersey T-shirt" price="18.70" img="https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=966&q=80" />
-        <Product name="T-shirt with a motif" price="16.55" img="https://images.unsplash.com/photo-1603320409990-02d834987237?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" />
-        <Product name="Art T-shirt" price="12.55" img="https://images.unsplash.com/photo-1603320410149-db26b12d5c2b?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=634&q=80" />
-        <Product name="Printed T-shirt" price="12.55" img="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=634&q=80" />
-        <Product name="Slub jersey T-shirt" price="18.70" img="https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=966&q=80" />
-        <Product name="T-shirt with a motif" price="16.55" img="https://images.unsplash.com/photo-1603320409990-02d834987237?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" />
-        <Product name="Art T-shirt" price="12.55" img="https://images.unsplash.com/photo-1603320410149-db26b12d5c2b?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=634&q=80" />
-      </div>
+      {loading ? (
+        <div className="flex w-full items-center justify-center mt-8">
+          <ImSpinner2 className="text-5xl animate-spin text-red-600" />
+        </div>
+      ) : error ? (
+        <div className="flex w-full items-center justify-center mt-8">
+          <span className="text-red-600 font-light text-2xl">{error}</span>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-8 mt-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+          {products.map((product) => (
+            <Product
+              name={product.name}
+              images={product.images}
+              price={product.price}
+              key={product.uid}
+              categories={product.categories}
+              createdAt={product.createdAt}
+              description={product.description}
+              uid={product.uid}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

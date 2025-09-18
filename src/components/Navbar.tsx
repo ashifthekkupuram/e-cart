@@ -22,6 +22,7 @@ const Navbar = () => {
   const [nav, setNav] = useState<boolean>(false);
 
   const uid = useSelector((state: RootState) => state.user.uid);
+  const cart = useSelector((state: RootState) => state.cart.cart);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -61,11 +62,16 @@ const Navbar = () => {
               )}
               {uid && (
                 <button className="flex items-center hover:text-gray-200 relative">
-                  <LuShoppingCart className="text-2xl" />
-                  <span className="flex absolute -top-2 left-4">
-                    <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-blue-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
-                  </span>
+                  <LuShoppingCart
+                    onClick={() => navigate("/cart")}
+                    className="text-2xl"
+                  />
+                  {cart.length > 0 && (
+                    <span className="flex absolute -top-2 left-4">
+                      <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-blue-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                    </span>
+                  )}
                 </button>
               )}
               {uid ? (
@@ -94,11 +100,16 @@ const Navbar = () => {
           <div className="md:hidden flex items-center space-x-5">
             {uid && (
               <button className="flex items-center hover:text-gray-200 relative">
-                <LuShoppingCart className="text-2xl" />
-                <span className="flex absolute -top-2 left-4">
-                  <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-blue-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
-                </span>
+                <LuShoppingCart
+                  onClick={() => navigate("/cart")}
+                  className="text-2xl"
+                />
+                {cart.length > 0 && (
+                  <span className="flex absolute -top-2 left-4">
+                    <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-blue-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                  </span>
+                )}
               </button>
             )}
             {uid && (
@@ -168,11 +179,16 @@ const Navbar = () => {
                   <LuBookmark className="text-2xl" />
                 </button>
                 <button className="flex items-center hover:text-gray-200 relative">
-                  <LuShoppingCart className="text-2xl" />
-                  <span className="flex absolute -top-2 left-4">
-                    <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-blue-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
-                  </span>
+                  <LuShoppingCart
+                    onClick={() => navigate("/cart")}
+                    className="text-2xl"
+                  />
+                  {cart.length > 0 && (
+                    <span className="flex absolute -top-2 left-4">
+                      <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-blue-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                    </span>
+                  )}
                 </button>
                 <button className="hover:text-gray-200">
                   <LuUser

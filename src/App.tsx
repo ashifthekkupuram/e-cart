@@ -17,6 +17,7 @@ import ResetPassword from "./pages/ResetPassword";
 import ConfirmResetPassword from "./pages/ConfirmResetPassword";
 import Profile from "./pages/Profile";
 import AddAddress from "./pages/AddAddress";
+import Cart from "./pages/Cart";
 
 //Others
 import store from "./redux/store";
@@ -53,6 +54,10 @@ const App = () => {
                 {
                   path: "/add-address",
                   element: <AddAddress />,
+                },
+                {
+                  path: "/cart",
+                  element: <Cart />,
                 },
               ],
             },

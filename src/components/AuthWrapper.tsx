@@ -1,18 +1,23 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
-import { getDoc, doc } from "firebase/firestore";
-import { useDispatch } from "react-redux";
+import { getDoc, doc, onSnapshot } from "firebase/firestore";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import { auth, db } from "../firebase/config";
 import { setAuth } from "../redux/slices/userSlice";
+import { setCart } from "../redux/slices/cartSlice";
 
 import Loading from "./Loading";
+import type { RootState } from "../redux/store";
+import type { Cart } from "../types/cart.type";
 
 const AuthWrapper = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const uid = useSelector((state: RootState) => state.user.uid);
 
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -48,6 +53,23 @@ const AuthWrapper = () => {
       unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+
+    if(!uid) return
+
+    const unsubscribe = onSnapshot(doc(db, "carts", uid), (currentData) => {
+      if (!currentData.exists()) {
+        return;
+      }
+      const cart = currentData.data();
+      dispatch(setCart(cart as Cart));
+    });
+
+    return () => {
+      unsubscribe();
+    };
+  }, [uid]);
 
   return loading ? <Loading /> : <Outlet />;
 };
