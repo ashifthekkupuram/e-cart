@@ -33,18 +33,20 @@ const AddressesModal = () => {
         </div>
         {addresses.length > 0 ? (
           <div className="flex flex-col gap-1">
-            {addresses.map((address, index) => (
-              <Address
-                key={index}
-                fullName={address.fullName}
-                phoneNumber={address.phoneNumber}
-                addressLine1={address.addressLine1}
-                addressLine2={address.addressLine2}
-                state={address.state}
-                town={address.town}
-                pin={address.pin}
-              />
-            ))}
+            {addresses.map((address, index) => {
+              return (
+                <Address
+                  key={index}
+                  fullName={address.fullName}
+                  phoneNumber={address.phoneNumber}
+                  addressLine1={address.addressLine1}
+                  addressLine2={address.addressLine2}
+                  state={address.state}
+                  town={address.town}
+                  pin={address.pin}
+                />
+              );
+            })}
           </div>
         ) : (
           <div className="relative border-t border-slate-200 py-4 leading-normal text-slate-600 font-light text-center">

@@ -1,7 +1,11 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+
 import type { RootState } from "../redux/store";
 import CartItem from "../components/CartItem";
 import type { CartItem as CartItemType } from "../types/cart.type";
+import MakeOrderModal from "../components/MakeOrderModal";
+
+import { openMakeOrderModal } from "../redux/slices/modalsSlice";
 
 const HEADINGS = [
   "Product",
@@ -13,6 +17,11 @@ const HEADINGS = [
 
 const Cart = () => {
   const cart = useSelector((state: RootState) => state.cart);
+  const makeOrderModal = useSelector(
+    (state: RootState) => state.modals.makeOrderModal
+  );
+
+  const dispatch = useDispatch();
 
   return (
     <div className="max-w-[720px] mx-auto">
@@ -27,7 +36,7 @@ const Cart = () => {
           <div className="w-full max-w-sm min-w-[200px] relative">
             <div className="relative">
               <input
-                className="bg-white w-full pr-11 h-10 pl-3 py-2 bg-transparent placeholder:text-slate-400 text-slate-700 text-sm border border-slate-200 rounded transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-400 shadow-sm focus:shadow-md"
+                className="bg-white w-full pr-11 h-10 pl-3 py-2 placeholder:text-slate-400 text-slate-700 text-sm border border-slate-200 rounded transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-400 shadow-sm focus:shadow-md"
                 placeholder="Search for product..."
               />
               <button
@@ -38,13 +47,13 @@ const Cart = () => {
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
-                  stroke-width="3"
+                  strokeWidth="3"
                   stroke="currentColor"
                   className="w-8 h-8 text-slate-600"
                 >
                   <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
                   />
                 </svg>
@@ -84,14 +93,37 @@ const Cart = () => {
               ))
             ) : (
               <tr className="6">
-                <td colSpan={6} className="text-slate-500 py-8 text-center">
+                <td colSpan={6} className=" text-slate-500 text-center py-6">
                   No Items Were Added
                 </td>
               </tr>
             )}
           </tbody>
+          <tfoot>
+            <tr className="border-b border-slate-300 bg-slate-50">
+              <th
+                colSpan={4}
+                className="p-4 text-sm font-semibold leading-none text-slate-500 text-center"
+              >
+                Total Price: {cart.totalPrice}
+              </th>
+              <th
+                colSpan={2}
+                className="p-2 text-sm font-normal leading-none text-slate-500 text-center"
+              >
+                <button
+                  onClick={() => dispatch(openMakeOrderModal())}
+                  disabled={!(cart.totalPrice > 0)}
+                  className="inline-flex items-center justify-center px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold capitalize text-white hover:bg-red-700 active:bg-red-700 focus:outline-none focus:border-red-700 focus:ring focus:ring-red-200 disabled:opacity-25 disabled:hover:bg-red-600 transition"
+                >
+                  Order
+                </button>
+              </th>
+            </tr>
+          </tfoot>
         </table>
       </div>
+      {makeOrderModal && <MakeOrderModal />}
     </div>
   );
 };

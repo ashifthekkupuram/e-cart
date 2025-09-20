@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { LuFilter } from "react-icons/lu";
 import { ImSpinner2 } from "react-icons/im";
@@ -9,11 +9,7 @@ import useGetProducts from "../hooks/useGetProducts";
 const Home = () => {
   const [search, setSearch] = useState<string>("");
 
-  const { get_products, products, loading, error } = useGetProducts();
-
-  useEffect(() => {
-    get_products();
-  }, []);
+  const { products, loading, error } = useGetProducts();
 
   return (
     <div className="flex flex-col w-full py-2 px-2 md:px-12">

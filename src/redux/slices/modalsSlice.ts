@@ -4,6 +4,8 @@ const initialState = {
   addressesModal: false,
   updateProfileModal: false,
   changePasswordModal: false,
+  makeOrderModal: false,
+  ordersModal: false,
 };
 
 const modalsSlice = createSlice({
@@ -28,6 +30,18 @@ const modalsSlice = createSlice({
     closeChangePasswordModal: (state) => {
       state.changePasswordModal = false;
     },
+    openMakeOrderModal: (state) => {
+      state.makeOrderModal = true;
+    },
+    closeMakeOrderModal: (state) => {
+      state.makeOrderModal = false;
+    },
+    openOrdersModal: (state) => {
+      state.ordersModal = true;
+    },
+    closeOrdersModal: (state) => {
+      state.ordersModal = false;
+    },
   },
 });
 
@@ -38,6 +52,10 @@ export const {
   closeUpdateProfileModal,
   openChangePasswordModal,
   closeChangePasswordModal,
+  openMakeOrderModal,
+  closeMakeOrderModal,
+  openOrdersModal,
+  closeOrdersModal,
 } = modalsSlice.actions;
 
 export default modalsSlice.reducer;

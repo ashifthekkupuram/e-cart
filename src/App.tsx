@@ -18,6 +18,7 @@ import ConfirmResetPassword from "./pages/ConfirmResetPassword";
 import Profile from "./pages/Profile";
 import AddAddress from "./pages/AddAddress";
 import Cart from "./pages/Cart";
+import OrderDetail from "./pages/OrderDetail";
 
 //Others
 import store from "./redux/store";
@@ -58,6 +59,10 @@ const App = () => {
                 {
                   path: "/cart",
                   element: <Cart />,
+                },
+                {
+                  path: "/order/:orderId",
+                  element: <OrderDetail />,
                 },
               ],
             },

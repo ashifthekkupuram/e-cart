@@ -12,12 +12,13 @@ import { LuLock } from "react-icons/lu";
 
 import type { RootState } from "../redux/store";
 import AddressesModal from "../components/AddressesModal";
-import { openAddressesModal, openChangePasswordModal, openUpdateProfileModal } from "../redux/slices/modalsSlice";
+import { openAddressesModal, openChangePasswordModal, openUpdateProfileModal, openOrdersModal } from "../redux/slices/modalsSlice";
 import { setAuth } from "../redux/slices/userSlice";
 import { db } from "../firebase/config";
 import UpdateProfileModal from "../components/UpdateProfileModal";
 import useLogout from "../hooks/useLogout";
 import ChangePasswordModal from "../components/ChangePasswordModal";
+import OrdersModal from "../components/OrdersModal";
 
 const Profile = () => {
   const user = useSelector((state: RootState) => state.user);
@@ -99,7 +100,7 @@ const Profile = () => {
           </div>
           <div className="col-span-1 p-3 mt-3">
             <div className="flex flex-col items-center justify-center">
-              <button className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
+              <button onClick={() => dispatch(openOrdersModal())} className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
                 <LuFile className="text-5xl" />
                 <span className="text-lg font-medium">Orders</span>
               </button>
@@ -142,7 +143,7 @@ const Profile = () => {
           <div className="flex mx-auto mt-3 w-100 ">
             <button>
               {" "}
-              <button className="p-2 shadow-lg rounded-2xl tr-300 w-100 font-medium  bg-red-500 rounded-md hover:bg-red-600 text-gray-50">
+              <button className="p-2 shadow-lg tr-300 w-100 font-medium  bg-red-500 rounded-md hover:bg-red-600 text-gray-50">
                 Admin
               </button>
             </button>
@@ -152,6 +153,7 @@ const Profile = () => {
       {modals.addressesModal && <AddressesModal />}
       {modals.updateProfileModal && <UpdateProfileModal />}
       {modals.changePasswordModal && <ChangePasswordModal />}
+      {modals.ordersModal && <OrdersModal />}
     </>
   );
 };

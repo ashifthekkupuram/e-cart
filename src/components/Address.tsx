@@ -8,7 +8,12 @@ const Address = (Props: AddressType) => {
   const { delete_address, loading } = useDeleteAddress();
 
   const handleDelete = () => {
-    delete_address(Props);
+    if (Props.addressLine2) {
+      delete_address(Props);
+    } else {
+      const { addressLine2, ...rest } = Props;
+      delete_address({ ...rest });
+    }
   };
 
   return (
