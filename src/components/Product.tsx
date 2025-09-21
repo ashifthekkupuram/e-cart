@@ -1,17 +1,26 @@
+import { useNavigate } from "react-router-dom";
+
 import useAddToCart from "../hooks/useAddToCart";
 import type { Product as ProductType } from "../types/product.type";
 
 const Product = (Props: ProductType) => {
   const { add_to_cart, loading } = useAddToCart();
 
+  const navigate = useNavigate()
+
+  const redirectToDetail = () => {
+    navigate(`/product/${Props.uid}`)
+  }
+
   return (
     <div className="flex flex-col items-center justify-center w-full max-w-lg mx-auto">
       <img
+        onClick={redirectToDetail}
         className="object-cover w-full rounded-md h-72 xl:h-80"
         src={Props.images[0]}
         alt={Props.name}
       />
-      <h4 className="mt-2 text-lg font-medium text-gray-700">{Props.name}</h4>
+      <h4 onClick={redirectToDetail} className="mt-2 text-lg font-medium text-gray-700">{Props.name}</h4>
       <p className="text-blue-500">${Props.price}</p>
 
       <button

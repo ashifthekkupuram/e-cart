@@ -19,6 +19,7 @@ import Profile from "./pages/Profile";
 import AddAddress from "./pages/AddAddress";
 import Cart from "./pages/Cart";
 import OrderDetail from "./pages/OrderDetail";
+import ProductDetail from "./pages/ProductDetail";
 
 //Others
 import store from "./redux/store";
@@ -36,6 +37,10 @@ const App = () => {
             {
               path: "/home",
               element: <Home />,
+            },
+            {
+              path: "/product/:productId",
+              element: <ProductDetail />,
             },
           ],
         },

@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import { LuFilter } from "react-icons/lu";
 import { ImSpinner2 } from "react-icons/im";
 
 import Product from "../components/Product";
 import useGetProducts from "../hooks/useGetProducts";
+import type { RootState } from "../redux/store";
+import { setSearch } from "../redux/slices/filterSlice";
 
 const Home = () => {
-  const [search, setSearch] = useState<string>("");
+  const search = useSelector((state: RootState) => state.filter.search);
+
+  const dispatch = useDispatch();
 
   const { products, loading, error } = useGetProducts();
 
@@ -21,7 +25,7 @@ const Home = () => {
           name="search"
           id="id"
           placeholder="Search"
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => dispatch(setSearch({ search: e.target.value }))}
         />
         <button>
           <LuFilter className="text-4xl text-gray-300 hover:text-red-300" />
