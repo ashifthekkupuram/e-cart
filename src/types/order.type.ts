@@ -9,6 +9,8 @@ export type status = "PENDING" | "CANCELLED" | "DELIVERED";
 export type Order = {
   items: CartItem[];
   paymentType: paymentType;
+  paid: boolean;
+  paymentReference: string | null;
   address: Address;
   status: status;
   createdAt: Timestamp;
@@ -18,4 +20,10 @@ export type Order = {
 
 export type DisplayOrder = Order & {
   uid: string;
+};
+
+export type AdminOrder = DisplayOrder & {
+  userFullName: string;
+  userUsername: string;
+  userEmail: string;
 };

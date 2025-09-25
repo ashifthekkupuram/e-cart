@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { format } from "date-fns";
 import { onSnapshot, doc } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
 
 // Icons
 import { LuUser } from "react-icons/lu";
@@ -12,7 +13,12 @@ import { LuLock } from "react-icons/lu";
 
 import type { RootState } from "../redux/store";
 import AddressesModal from "../components/AddressesModal";
-import { openAddressesModal, openChangePasswordModal, openUpdateProfileModal, openOrdersModal } from "../redux/slices/modalsSlice";
+import {
+  openAddressesModal,
+  openChangePasswordModal,
+  openUpdateProfileModal,
+  openOrdersModal,
+} from "../redux/slices/modalsSlice";
 import { setAuth } from "../redux/slices/userSlice";
 import { db } from "../firebase/config";
 import UpdateProfileModal from "../components/UpdateProfileModal";
@@ -25,8 +31,9 @@ const Profile = () => {
   const modals = useSelector((state: RootState) => state.modals);
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const { logout, loading: logoutLoading } = useLogout()
+  const { logout, loading: logoutLoading } = useLogout();
 
   useEffect(() => {
     const unsubscribe = onSnapshot(
@@ -92,7 +99,10 @@ const Profile = () => {
         <div className="grid rounded-2xl divide-y divide-dashed hover:divide-solid  justify-evenly bg-gray-50 dark:bg-gray-300 m-3 mt-10 grid-cols-3">
           <div className="col-span-1 p-3 mt-3">
             <div className="flex flex-col items-center justify-center">
-              <button onClick={() => dispatch(openUpdateProfileModal())} className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
+              <button
+                onClick={() => dispatch(openUpdateProfileModal())}
+                className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black"
+              >
                 <LuUser className="text-5xl" />
                 <span className="text-lg font-medium">Profile</span>
               </button>
@@ -100,7 +110,10 @@ const Profile = () => {
           </div>
           <div className="col-span-1 p-3 mt-3">
             <div className="flex flex-col items-center justify-center">
-              <button onClick={() => dispatch(openOrdersModal())} className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
+              <button
+                onClick={() => dispatch(openOrdersModal())}
+                className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black"
+              >
                 <LuFile className="text-5xl" />
                 <span className="text-lg font-medium">Orders</span>
               </button>
@@ -131,7 +144,11 @@ const Profile = () => {
 
           <div className="col-span-2 bg-red-50 p-3 pt-6">
             <div className="flex  flex-col items-center justify-center">
-              <button disabled={logoutLoading} onClick={() => logout()} className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black">
+              <button
+                disabled={logoutLoading}
+                onClick={() => logout()}
+                className="flex flex-col justify-center items-center tr-300 text-gray-500 hover:text-black"
+              >
                 <LuLogOut className="text-5xl" />
                 <span className="text-lg font-medium">Logout</span>
               </button>
@@ -143,8 +160,11 @@ const Profile = () => {
           <div className="flex mx-auto mt-3 w-100 ">
             <button>
               {" "}
-              <button className="p-2 shadow-lg tr-300 w-100 font-medium  bg-red-500 rounded-md hover:bg-red-600 text-gray-50">
-                Admin
+              <button
+                onClick={() => navigate("/admin/dashboard")}
+                className="p-2 shadow-lg tr-300 w-100 font-medium  bg-red-500 rounded-md hover:bg-red-600 text-gray-50"
+              >
+                Admin Dashboard
               </button>
             </button>
           </div>

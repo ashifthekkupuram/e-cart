@@ -24,7 +24,7 @@ const useGetProduct = () => {
         if (!response.exists()) {
           throw new Error("Product not found");
         }
-        setProduct(response.data() as Product);
+        setProduct({ ...(response.data() as Product), uid: response.id });
         setError(null);
       } catch (error) {
         if (error instanceof Error) {

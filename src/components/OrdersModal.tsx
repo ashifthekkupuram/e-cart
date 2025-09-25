@@ -32,19 +32,7 @@ const OrdersModal = () => {
             <span className="text-red-600 font-light text-2xl">{error}</span>
           </div>
         ) : orders.length > 0 ? (
-          orders.map((order, index) => (
-            <Order
-              key={index}
-              address={order.address}
-              createdAt={order.createdAt}
-              items={order.items}
-              paymentType={order.paymentType}
-              status={order.status}
-              totalPrice={order.totalPrice}
-              userId={order.userId}
-              uid={order.uid}
-            />
-          ))
+          orders.map((order, index) => <Order key={index} {...order} />)
         ) : (
           <div className="flex w-full items-center justify-center mt-8">
             <span className="text-slate-600 font-light text-2xl">

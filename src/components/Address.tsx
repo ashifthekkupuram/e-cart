@@ -19,8 +19,8 @@ const Address = (Props: AddressType) => {
   return (
     <p className="bg-gray-300 p-2 rounded">
       {Props.fullName}, {Props.addressLine1},{" "}
-      {Props.addressLine2 && `${Props.addressLine2},`} {Props.state},{" "}
-      {Props.town}, PIN: {Props.pin}, Phone Number: {Props.phoneNumber}
+      {Props.addressLine2 && `${Props.addressLine2},`} {Props.town},{" "}
+      {Props.state}, PIN: {Props.pin}, Phone Number: {Props.phoneNumber}
       <button
         disabled={loading}
         onClick={handleDelete}

@@ -7,6 +7,7 @@ import AuthWrapper from "./components/AuthWrapper";
 import AuthRequired from "./components/AuthRequired";
 import AuthRedirect from "./components/AuthRedirect";
 import NavbarContainer from "./components/NavbarContainer";
+import AdminRequired from "./components/AdminRequired";
 
 //Pages
 import Home from "./pages/Home";
@@ -20,6 +21,10 @@ import AddAddress from "./pages/AddAddress";
 import Cart from "./pages/Cart";
 import OrderDetail from "./pages/OrderDetail";
 import ProductDetail from "./pages/ProductDetail";
+import AdminDashboard from "./pages/AdminDashboard/AdminDashboard";
+import AdminOrders from "./pages/AdminOrders/AdminOrders";
+import AdminProducts from "./pages/AdminProducts/AdminProducts";
+import AdminUsers from "./pages/AdminUsers/AdminUsers";
 
 //Others
 import store from "./redux/store";
@@ -68,6 +73,28 @@ const App = () => {
                 {
                   path: "/order/:orderId",
                   element: <OrderDetail />,
+                },
+              ],
+            },
+            {
+              path: "",
+              element: <AdminRequired />,
+              children: [
+                {
+                  path: "/admin/dashboard",
+                  element: <AdminDashboard />,
+                },
+                {
+                  path: "/admin/orders",
+                  element: <AdminOrders />,
+                },
+                {
+                  path: "/admin/products",
+                  element: <AdminProducts />,
+                },
+                {
+                  path: "/admin/users",
+                  element: <AdminUsers />,
                 },
               ],
             },

@@ -44,6 +44,8 @@ const useMakeOrder = () => {
         totalPrice: cart.totalPrice,
         paymentType: paymentType,
         status: "PENDING",
+        paid: false,
+        paymentReference: null,
         createdAt: Timestamp.now(),
         userId: uid,
       };
