@@ -79,16 +79,16 @@ const Profile = () => {
             </a>
           </div>
           <div className="grid px-7 py-2  items-center justify-around grid-cols-2 gap-4 divide-x divide-solid text-white">
-            <div className="col-span-1 flex flex-col items-center ">
+            <div className="col-span-3 flex flex-col items-center ">
               <span className="text-2xl font-bold ">Joined At</span>
               <span className="text-lg font-medium 0">
                 {format(user.createdAt?.toDate() || new Date(), "MM/dd/yyyy")}
               </span>
             </div>
-            <div className="col-span-1 px-3 flex flex-col items-center ">
+            {/* <div className="col-span-1 px-3 flex flex-col items-center ">
               <span className="text-2xl font-bold ">Free</span>
               <span className="text-lg font-medium">Plan</span>
-            </div>
+            </div> */}
             {/* <div className="col-span-1 px-3 flex flex-col items-center ">
             <span className="text-2xl font-bold ">546</span>
             <span className="text-lg font-medium">Puntos</span>
